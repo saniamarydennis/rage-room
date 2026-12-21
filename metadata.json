@@ -1,0 +1,6 @@
+{
+  "name": "Wreck House — 3D Rage Room",
+  "description": "First-person 3D physics rage room built with Three.js and Rapier.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
