@@ -194,6 +194,11 @@ export class RageRoomEngine {
             this.player.addCameraShake(shake);
           }
           this.emitHud();
+        } else if (evt.type === 'partSnap') {
+          this.progression.recordPartSnap();
+          this.sound.playImpact(evt.material, 8.5);
+          this.player.addCameraShake(0.024);
+          this.emitHud();
         } else if (evt.type === 'dent') {
           this.progression.recordDent();
           this.sound.playMetalDent();

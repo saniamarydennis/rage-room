@@ -259,6 +259,10 @@ export class ProgressionManager {
     this.award(75, 12, 'Toolbox Dent');
   }
 
+  public recordPartSnap(): void {
+    this.award(55, 9, 'Part Snap');
+  }
+
   public recordKnifeStick(): void {
     this.award(90, 14, 'Knife Stick');
   }

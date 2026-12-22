@@ -10,18 +10,24 @@ import type { GraphicsQuality, MeleeWeaponKind, PropKind, PropMaterial } from '.
 
 export type PropEvent =
   | { type: 'break'; kind: PropKind; material: PropMaterial; isSprayCan: boolean }
+  | { type: 'partSnap'; material: PropMaterial }
   | { type: 'dent' }
   | { type: 'knifeStick' }
   | { type: 'impact'; material: PropMaterial; speed: number };
 
 const _syncWorldPos = new THREE.Vector3();
 const _syncWorldQuat = new THREE.Quaternion();
+const _partWorldPos = new THREE.Vector3();
+const _partWorldQuat = new THREE.Quaternion();
+const _partWorldScale = new THREE.Vector3();
 
 interface PartBaseTransform {
   mesh: THREE.Mesh;
   pos: THREE.Vector3;
   rot: THREE.Euler;
   scale: THREE.Vector3;
+  detachable: boolean;
+  detached: boolean;
 }
 
 export interface DynamicProp {
@@ -177,8 +183,53 @@ function addPart(
     pos: mesh.position.clone(),
     rot: mesh.rotation.clone(),
     scale: mesh.scale.clone(),
+    detachable: false,
+    detached: false,
   });
   return mesh;
+}
+
+function markDetachableParts(kind: PropKind, parts: PartBaseTransform[]): void {
+  let indices: number[] = [];
+  switch (kind) {
+    case 'chair':
+      indices = [1, 2, 3, 4, 5, 6, 7, 8]; // 4 legs, 2 back posts, 2 back slats
+      break;
+    case 'table':
+      indices = [1, 2, 3, 4, 5, 6]; // 4 legs, 2 braces
+      break;
+    case 'crate':
+      indices = [1, 2]; // top & bottom steel bands
+      break;
+    case 'tv':
+      indices = [1, 3, 4]; // rear shell + 2 knobs
+      break;
+    case 'monitor':
+      indices = [2, 3]; // neck + stand base
+      break;
+    case 'pc':
+      indices = [1, 2]; // front vent + power LED
+      break;
+    case 'keyboard':
+      indices = [1]; // keycap bank
+      break;
+    case 'toolbox':
+      indices = [2, 3, 6]; // 2 chrome latches + handle
+      break;
+    case 'bottle':
+      indices = [1, 2]; // bottle cap + label
+      break;
+    case 'spraycan':
+      indices = [2]; // spray nozzle
+      break;
+    default:
+      break;
+  }
+  for (const idx of indices) {
+    if (parts[idx]) {
+      parts[idx].detachable = true;
+    }
+  }
 }
 
 function trackHighlightMat(
@@ -993,6 +1044,7 @@ export class PropManager {
         mesh.visible = false;
         body.setEnabled(false);
       }
+      markDetachableParts(spec.kind, parts);
 
       const prop: DynamicProp = {
         id: spec.id,
@@ -1263,6 +1315,7 @@ export class PropManager {
     ragdollManager: RagdollManager,
     playerCollider?: RAPIER.Collider,
     onPropBroken?: (propId: string) => void,
+    hitPoint?: { x: number; y: number; z: number },
   ): void {
     if (target.broken) return;
     if (target.stuck) {
@@ -1297,7 +1350,139 @@ export class PropManager {
       false,
       playerCollider,
       onPropBroken,
+      hitPoint,
     );
+  }
+
+  private countRemainingDetachable(prop: DynamicProp): number {
+    let count = 0;
+    for (let i = 0; i < prop.parts.length; i++) {
+      if (prop.parts[i].detachable && !prop.parts[i].detached) count++;
+    }
+    return count;
+  }
+
+  private detachPart(
+    prop: DynamicProp,
+    part: PartBaseTransform,
+    destruction: DestructionManager,
+    launchScale = 1.0,
+  ): void {
+    if (part.detached) return;
+    part.detached = true;
+
+    prop.mesh.updateMatrixWorld(true);
+    part.mesh.getWorldPosition(_partWorldPos);
+    part.mesh.getWorldQuaternion(_partWorldQuat);
+    part.mesh.getWorldScale(_partWorldScale);
+    part.mesh.visible = false;
+
+    const pt = prop.body.translation();
+    let dx = _partWorldPos.x - pt.x;
+    let dy = _partWorldPos.y - pt.y + 0.14;
+    let dz = _partWorldPos.z - pt.z;
+    const dLen = Math.hypot(dx, dy, dz) || 1;
+    dx /= dLen;
+    dy /= dLen;
+    dz /= dLen;
+
+    const vel = {
+      x: (prop.prevVelX * 0.42 + dx * 2.8 + (Math.random() - 0.5) * 1.4) * launchScale,
+      y: Math.max(1.8, Math.abs(prop.prevVelY) * 0.3 + 2.4 + Math.random() * 1.6) * launchScale,
+      z: (prop.prevVelZ * 0.42 + dz * 2.8 + (Math.random() - 0.5) * 1.4) * launchScale,
+    };
+
+    destruction.spawnDetachedPart(
+      part.mesh.geometry,
+      part.mesh.material as THREE.Material,
+      _partWorldPos,
+      _partWorldQuat,
+      _partWorldScale,
+      vel,
+      prop.colorHex,
+    );
+  }
+
+  private detachNearestPart(
+    prop: DynamicProp,
+    destruction: DestructionManager,
+    hitPoint?: { x: number; y: number; z: number },
+  ): boolean {
+    prop.mesh.updateMatrixWorld(true);
+    let chosen: PartBaseTransform | null = null;
+
+    if (hitPoint) {
+      let bestDistSq = Infinity;
+      for (let i = 0; i < prop.parts.length; i++) {
+        const part = prop.parts[i];
+        if (!part.detachable || part.detached) continue;
+        part.mesh.getWorldPosition(_partWorldPos);
+        const dx = _partWorldPos.x - hitPoint.x;
+        const dy = _partWorldPos.y - hitPoint.y;
+        const dz = _partWorldPos.z - hitPoint.z;
+        const dSq = dx * dx + dy * dy + dz * dz;
+        if (dSq < bestDistSq) {
+          bestDistSq = dSq;
+          chosen = part;
+        }
+      }
+    } else {
+      // Estimate struck side from impact travel direction (e.g. chair hitting floor leg-first)
+      const vx = prop.prevVelX;
+      const vy = prop.prevVelY;
+      const vz = prop.prevVelZ;
+      const vLen = Math.hypot(vx, vy, vz);
+      let bestDot = -Infinity;
+      const candidates: PartBaseTransform[] = [];
+      for (let i = 0; i < prop.parts.length; i++) {
+        const part = prop.parts[i];
+        if (!part.detachable || part.detached) continue;
+        candidates.push(part);
+        if (vLen > 0.25) {
+          part.mesh.getWorldPosition(_partWorldPos);
+          const pt = prop.body.translation();
+          const dot =
+            ((_partWorldPos.x - pt.x) * vx +
+              (_partWorldPos.y - pt.y) * vy +
+              (_partWorldPos.z - pt.z) * vz) /
+            vLen;
+          if (dot > bestDot) {
+            bestDot = dot;
+            chosen = part;
+          }
+        }
+      }
+      if (!chosen && candidates.length > 0) {
+        chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      }
+    }
+
+    if (!chosen) return false;
+
+    this.detachPart(prop, chosen, destruction, 1.0);
+
+    // Subtle wobble/tilt on the core so missing a leg/part immediately reads as battered
+    const core = prop.parts[0];
+    if (core && !core.detached) {
+      core.mesh.rotation.x += (Math.random() - 0.5) * 0.08;
+      core.mesh.rotation.z += (Math.random() - 0.5) * 0.08;
+    }
+
+    this.onEvent?.({ type: 'partSnap', material: prop.material });
+    return true;
+  }
+
+  private chipBrittleCore(prop: DynamicProp): void {
+    const core = prop.parts[0];
+    if (!core || core.detached) return;
+    const hpRatio = Math.max(0.25, prop.hp / Math.max(1, prop.maxHp));
+    const wear = 1 - hpRatio;
+    core.mesh.scale.set(
+      core.scale.x * (1 - wear * 0.14),
+      core.scale.y * (1 - wear * 0.08),
+      core.scale.z * (1 - wear * 0.1),
+    );
+    core.mesh.rotation.z = core.rot.z + (Math.random() - 0.5) * 0.16;
   }
 
   private applyImpactDamage(
@@ -1312,6 +1497,7 @@ export class PropManager {
     isHeld: boolean,
     playerCollider?: RAPIER.Collider,
     onPropBroken?: (propId: string) => void,
+    hitPoint?: { x: number; y: number; z: number },
   ): void {
     if (prop.broken) return;
 
@@ -1331,8 +1517,17 @@ export class PropManager {
       }
       prop.hp -= (effectiveSpeed - cfg.minImpactSpeed * 0.5) * cfg.damageScale * weightBoost;
       if (prop.hp <= 0) {
+        if (effectiveSpeed < 13.5 && this.countRemainingDetachable(prop) > 0) {
+          this.detachNearestPart(prop, destruction, hitPoint);
+          prop.hp = Math.max(prop.maxHp * 0.28, 10);
+          this.markCracked(prop, 'Dented');
+          return;
+        }
         this.breakProp(prop, destruction, quality, physics, graffiti, ragdollManager, playerCollider, onPropBroken);
       } else {
+        if (this.countRemainingDetachable(prop) > 0) {
+          this.detachNearestPart(prop, destruction, hitPoint);
+        }
         if (!prop.cracked && prop.hp < prop.maxHp * cfg.crackThreshold) {
           this.markCracked(prop, 'Dented');
           const bodyPart = prop.parts[0];
@@ -1354,8 +1549,18 @@ export class PropManager {
       }
       prop.hp -= (effectiveSpeed - cfg.minImpactSpeed * 0.5) * cfg.damageScale * weightBoost;
       if (prop.hp <= 0) {
+        // Gentle bumps pop the cap/label off first before shattering the glass
+        if (effectiveSpeed < 11.5 && this.countRemainingDetachable(prop) > 0) {
+          this.detachNearestPart(prop, destruction, hitPoint);
+          prop.hp = Math.max(prop.maxHp * 0.25, 6);
+          this.markCracked(prop, 'Cracked');
+          return;
+        }
         this.breakProp(prop, destruction, quality, physics, graffiti, ragdollManager, playerCollider, onPropBroken);
       } else {
+        if (this.countRemainingDetachable(prop) > 0) {
+          this.detachNearestPart(prop, destruction, hitPoint);
+        }
         if (!prop.cracked && prop.hp < prop.maxHp * cfg.crackThreshold) {
           this.markCracked(prop, 'Cracked');
         }
@@ -1374,6 +1579,9 @@ export class PropManager {
       if (prop.hp <= 0) {
         this.breakProp(prop, destruction, quality, physics, graffiti, ragdollManager, playerCollider, onPropBroken);
       } else {
+        this.chipBrittleCore(prop);
+        const t = prop.body.translation();
+        destruction.spawnParticles(hitPoint ?? t, prop.colorHex, 6, 3.0, 0.38);
         if (!prop.cracked && prop.hp < prop.maxHp * cfg.crackThreshold) {
           this.markCracked(prop, 'Cracked');
         }
@@ -1389,17 +1597,27 @@ export class PropManager {
         return;
       }
       prop.hp -= (effectiveSpeed - cfg.minImpactSpeed * 0.5) * cfg.damageScale * weightBoost;
+      if (prop.screenMat && prop.hp < prop.maxHp * 0.85) {
+        prop.screenMat.map = this.crtCrackedTex;
+        prop.screenMat.emissiveMap = this.crtCrackedTex;
+        prop.screenMat.emissiveIntensity = 0.25;
+        prop.screenMat.needsUpdate = true;
+      }
       if (prop.hp <= 0) {
+        if (this.countRemainingDetachable(prop) > 0) {
+          this.detachNearestPart(prop, destruction, hitPoint);
+          prop.hp = Math.max(prop.maxHp * 0.24, 10);
+          this.markCracked(prop, 'Damaged');
+          return;
+        }
         this.breakProp(prop, destruction, quality, physics, graffiti, ragdollManager, playerCollider, onPropBroken);
       } else {
+        if (this.detachNearestPart(prop, destruction, hitPoint)) {
+          if (!prop.cracked) this.markCracked(prop, 'Damaged');
+          return;
+        }
         if (!prop.cracked && prop.hp < prop.maxHp * cfg.crackThreshold) {
           this.markCracked(prop, 'Cracked');
-          if (prop.screenMat) {
-            prop.screenMat.map = this.crtCrackedTex;
-            prop.screenMat.emissiveMap = this.crtCrackedTex;
-            prop.screenMat.emissiveIntensity = 0.25;
-            prop.screenMat.needsUpdate = true;
-          }
         }
         this.onEvent?.({ type: 'impact', material: prop.material, speed: effectiveSpeed });
       }
@@ -1419,18 +1637,28 @@ export class PropManager {
       }
       prop.hp -= (effectiveSpeed - cfg.minImpactSpeed * 0.55) * cfg.damageScale * weightBoost;
       if (prop.hp <= 0) {
+        // Shed struck legs / braces / slats / bands first before the remaining frame splits apart!
+        if (this.countRemainingDetachable(prop) > 0) {
+          this.detachNearestPart(prop, destruction, hitPoint);
+          prop.hp = Math.max(prop.maxHp * 0.22, 12);
+          if (!prop.cracked) this.markCracked(prop, 'Broken');
+          return;
+        }
         this.breakProp(prop, destruction, quality, physics, graffiti, ragdollManager, playerCollider, onPropBroken);
       } else {
+        const snapped = this.detachNearestPart(prop, destruction, hitPoint);
         const t = prop.body.translation();
         destruction.spawnWoodSplinters(
-          t,
+          hitPoint ?? t,
           { x: prop.prevVelX, y: prop.prevVelY, z: prop.prevVelZ },
           quality === 'low' ? 1 : 2,
         );
-        if (!prop.cracked && prop.hp < prop.maxHp * cfg.crackThreshold) {
-          this.markCracked(prop, 'Splintered');
+        if (!prop.cracked && (snapped || prop.hp < prop.maxHp * cfg.crackThreshold)) {
+          this.markCracked(prop, snapped ? 'Damaged' : 'Splintered');
         }
-        this.onEvent?.({ type: 'impact', material: prop.material, speed: effectiveSpeed });
+        if (!snapped) {
+          this.onEvent?.({ type: 'impact', material: prop.material, speed: effectiveSpeed });
+        }
       }
       return;
     }
@@ -1445,9 +1673,10 @@ export class PropManager {
       if (prop.hp <= 0) {
         this.breakProp(prop, destruction, quality, physics, graffiti, ragdollManager, playerCollider, onPropBroken);
       } else {
+        this.chipBrittleCore(prop);
         const t = prop.body.translation();
         destruction.spawnConcreteChips(
-          t,
+          hitPoint ?? t,
           { x: prop.prevVelX, y: prop.prevVelY, z: prop.prevVelZ },
           cfg.chipCount[quality],
         );
@@ -1471,6 +1700,9 @@ export class PropManager {
         if (nextStage > prop.dentStage) {
           prop.dentStage = nextStage;
           this.applyMetalDent(prop);
+          if (nextStage >= 2 && this.countRemainingDetachable(prop) > 0) {
+            this.detachNearestPart(prop, destruction, hitPoint);
+          }
           return;
         }
       }
@@ -1514,15 +1746,15 @@ export class PropManager {
       lid.mesh.rotation.x = s * 0.04;
       lid.mesh.scale.set(1 - s * 0.03, 1, 1 + s * 0.02);
     }
-    if (latchL) {
+    if (latchL && !latchL.detached) {
       latchL.mesh.rotation.z = s * 0.14;
       latchL.mesh.position.y = latchL.pos.y - s * 0.008;
     }
-    if (latchR) {
+    if (latchR && !latchR.detached) {
       latchR.mesh.rotation.z = -s * 0.18;
       latchR.mesh.position.y = latchR.pos.y - s * 0.012;
     }
-    if (postL && postR && handle) {
+    if (postL && postR && handle && !handle.detached) {
       const tilt = s * 0.06;
       postL.mesh.rotation.z = tilt;
       postR.mesh.rotation.z = -tilt;
@@ -1558,6 +1790,14 @@ export class PropManager {
     for (const p of this.props) {
       if (p.stuckTo?.parentPropId === prop.id) {
         this.unstickKnife(p);
+      }
+    }
+
+    // Launch any still-attached sub-parts as real tumbling physics pieces so nothing vanishes
+    for (let i = 0; i < prop.parts.length; i++) {
+      const part = prop.parts[i];
+      if (part.detachable && !part.detached) {
+        this.detachPart(prop, part, destruction, 1.15);
       }
     }
 
@@ -1798,6 +2038,8 @@ export class PropManager {
 
       p.mesh.visible = !locked;
       for (const part of p.parts) {
+        part.detached = false;
+        part.mesh.visible = true;
         part.mesh.position.copy(part.pos);
         part.mesh.rotation.copy(part.rot);
         part.mesh.scale.copy(part.scale);

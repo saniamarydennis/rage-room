@@ -547,6 +547,9 @@ export class InteractionSystem {
     const hitProps = new Set<DynamicProp>();
     const hitRagdolls = new Set<RagdollPart>();
 
+    let directHitPropId: string | null = null;
+    let directHitPoint: { x: number; y: number; z: number } | undefined;
+
     // 1. Direct center ray hit
     const rayHit = this.physics.castRayAndNormal(
       origin,
@@ -559,6 +562,8 @@ export class InteractionSystem {
       const prop = this.propManager.getPropByColliderHandle(rayHit.colliderHandle);
       if (prop && prop.id !== weapon.id) {
         hitProps.add(prop);
+        directHitPropId = prop.id;
+        directHitPoint = rayHit.point;
       } else {
         const rag = this.ragdollManager.getPartByColliderHandle(rayHit.colliderHandle);
         if (rag) hitRagdolls.add(rag);
@@ -614,7 +619,8 @@ export class InteractionSystem {
     }
 
     for (const prop of hitProps) {
-      const pPos = prop.body.translation();
+      const strikePoint = prop.id === directHitPropId ? directHitPoint : undefined;
+      const pPos = strikePoint ?? prop.body.translation();
       this.destruction.spawnParticles(pPos, prop.colorHex, 6, 3.2, 0.34);
       this.propManager.applyMeleeStrike(
         prop,
@@ -626,6 +632,8 @@ export class InteractionSystem {
         this.graffitiManager,
         this.ragdollManager,
         this.player.getCollider(),
+        undefined,
+        strikePoint,
       );
     }
 

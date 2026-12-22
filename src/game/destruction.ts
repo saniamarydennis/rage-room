@@ -586,6 +586,81 @@ export class DestructionManager {
     });
   }
 
+  /**
+   * Launches an exact copy of a detached prop sub-part (chair leg, table brace, TV knob,
+   * monitor stand, bottle cap, etc.) as a real tumbling physics body from its exact world pose.
+   */
+  public spawnDetachedPart(
+    geometry: THREE.BufferGeometry,
+    material: THREE.Material,
+    worldPos: THREE.Vector3,
+    worldQuat: THREE.Quaternion,
+    worldScale: THREE.Vector3,
+    velocity: { x: number; y: number; z: number },
+    particleColorHex?: string,
+  ): void {
+    const maxCount = PHYSICS_CONFIG.maxDebrisCount[this.quality];
+    while (this.pieces.length >= maxCount) {
+      this.removePieceAt(0);
+    }
+
+    if (!geometry.boundingBox) {
+      geometry.computeBoundingBox();
+    }
+    const bb = geometry.boundingBox;
+    const sizeX = bb ? (bb.max.x - bb.min.x) * Math.abs(worldScale.x) : 0.1;
+    const sizeY = bb ? (bb.max.y - bb.min.y) * Math.abs(worldScale.y) : 0.1;
+    const sizeZ = bb ? (bb.max.z - bb.min.z) * Math.abs(worldScale.z) : 0.1;
+    const hx = Math.max(0.018, sizeX * 0.48);
+    const hy = Math.max(0.018, sizeY * 0.48);
+    const hz = Math.max(0.018, sizeZ * 0.48);
+
+    const py = Math.max(Math.max(hx, hy, hz) * 0.35 + 0.03, worldPos.y);
+
+    const bodyDesc = RAPIER.RigidBodyDesc.dynamic()
+      .setTranslation(worldPos.x, py, worldPos.z)
+      .setRotation({ x: worldQuat.x, y: worldQuat.y, z: worldQuat.z, w: worldQuat.w })
+      .setLinvel(velocity.x, Math.max(1.2, velocity.y), velocity.z)
+      .setAngvel({
+        x: (Math.random() - 0.5) * 14,
+        y: (Math.random() - 0.5) * 14,
+        z: (Math.random() - 0.5) * 14,
+      })
+      .setLinearDamping(0.45)
+      .setAngularDamping(0.6)
+      .setCcdEnabled(false);
+
+    const body = this.physics.world.createRigidBody(bodyDesc);
+    const colliderDesc = RAPIER.ColliderDesc.cuboid(hx, hy, hz)
+      .setDensity(1.8)
+      .setRestitution(0.24)
+      .setFriction(0.62)
+      .setCollisionGroups(COLLISION_GROUPS.debris);
+    this.physics.world.createCollider(colliderDesc, body);
+
+    // Shares parent prop geometry & material (not disposed when debris expires)
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(worldPos.x, py, worldPos.z);
+    mesh.quaternion.copy(worldQuat);
+    mesh.scale.copy(worldScale);
+    mesh.castShadow = this.quality === 'high';
+    mesh.receiveShadow = this.quality === 'high';
+    this.group.add(mesh);
+
+    this.pieces.push({
+      mesh,
+      body,
+      age: 0,
+      baseScaleX: worldScale.x,
+      baseScaleY: worldScale.y,
+      baseScaleZ: worldScale.z,
+    });
+
+    if (particleColorHex) {
+      this.spawnParticles(worldPos, particleColorHex, 7, 3.2, 0.42);
+    }
+  }
+
   private enforceCap(): void {
     const maxCount = PHYSICS_CONFIG.maxDebrisCount[this.quality];
     while (this.pieces.length > maxCount) {
