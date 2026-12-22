@@ -1,4 +1,4 @@
-import { RotateCcw, Settings, ShoppingBag, Volume2, VolumeX } from 'lucide-react';
+import { Coffee, RotateCcw, Settings, ShoppingBag, Volume2, VolumeX } from 'lucide-react';
 import { PHYSICS_CONFIG } from '../game/config';
 import type { GraphicsQuality, HudSnapshot } from '../game/types';
 import type { LegalTab } from './LegalModal';
@@ -417,7 +417,19 @@ export function GameHud({
               <span>M Mute</span>
             </div>
 
-            <div className="flex items-center justify-center gap-3 pt-1 text-[11px] text-zinc-500">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 pt-1">
+              <a
+                href="https://buymeacoffee.com/sancodev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#FFDD00]/45 bg-[#FFDD00]/12 px-3.5 py-1.5 text-xs font-semibold text-[#FFDD00] transition-colors hover:bg-[#FFDD00] hover:text-zinc-950 cursor-pointer"
+              >
+                <Coffee className="h-3.5 w-3.5" />
+                Buy Me a Coffee
+              </a>
+            </div>
+
+            <div className="flex items-center justify-center gap-3 text-[11px] text-zinc-500">
               <button
                 type="button"
                 onClick={() => onOpenLegal('privacy')}

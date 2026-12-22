@@ -67,8 +67,7 @@ export function LegalModal({ activeTab, onTabChange, onClose }: LegalModalProps)
               <p>
                 <strong>Wreck House</strong> is a client-side 3D browser game designed to run
                 locally in your web browser without user accounts, ads, or tracking services.
-                Optional voluntary tips (&ldquo;Buy Me a Coffee&rdquo;) are processed externally
-                through <strong>Razorpay</strong>.
+                Optional voluntary tips are handled externally on <strong>Buy Me a Coffee</strong>.
               </p>
 
               <section className="space-y-1.5">
@@ -95,24 +94,40 @@ export function LegalModal({ activeTab, onTabChange, onClose }: LegalModalProps)
 
               <section className="space-y-1.5">
                 <h3 className="text-sm font-semibold text-white">
-                  3. Voluntary Tips &amp; Payments (Razorpay)
+                  3. Voluntary Tips &amp; Payments (Buy Me a Coffee)
                 </h3>
                 <p>
-                  If you choose to support the developer via the optional{' '}
-                  <strong>Buy Me a Coffee</strong> button, checkout is handled directly by{' '}
-                  <strong>Razorpay Software Private Limited</strong>. During payment, Razorpay may
-                  collect details such as your name, email address, phone number, billing details,
-                  UPI ID, or payment instrument metadata under{' '}
+                  Clicking the optional <strong>Buy Me a Coffee</strong> button opens{' '}
                   <a
-                    href="https://razorpay.com/privacy/"
+                    href="https://buymeacoffee.com/sancodev"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="text-amber-400 underline underline-offset-2 hover:text-amber-300"
                   >
-                    Razorpay&apos;s Privacy Policy
+                    buymeacoffee.com/sancodev
                   </a>
-                  . Wreck House never receives, stores, or accesses your card number, CVV, bank
-                  credentials, or UPI PIN.
+                  . Payments there are processed externally by <strong>Buy Me a Coffee</strong> and{' '}
+                  <strong>Stripe</strong>, which may collect details such as your name, email
+                  address, optional message, billing details, and payment metadata under{' '}
+                  <a
+                    href="https://www.buymeacoffee.com/privacy-policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-amber-400 underline underline-offset-2 hover:text-amber-300"
+                  >
+                    Buy Me a Coffee&apos;s Privacy Policy
+                  </a>{' '}
+                  and{' '}
+                  <a
+                    href="https://stripe.com/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-amber-400 underline underline-offset-2 hover:text-amber-300"
+                  >
+                    Stripe&apos;s Privacy Policy
+                  </a>
+                  . Wreck House never receives, stores, or accesses your card number, CVV, or bank
+                  credentials.
                 </p>
               </section>
 
@@ -123,8 +138,8 @@ export function LegalModal({ activeTab, onTabChange, onClose }: LegalModalProps)
                 <p>
                   This app does not set advertising or analytics tracking cookies. Third-party hosts
                   (such as GitHub Pages) may process standard technical access logs under their own
-                  privacy policies. Razorpay may set essential security cookies only when you open
-                  or complete an optional tip checkout.
+                  privacy policies. Buy Me a Coffee and Stripe may set essential cookies only if you
+                  visit that external page.
                 </p>
               </section>
 
@@ -132,7 +147,7 @@ export function LegalModal({ activeTab, onTabChange, onClose }: LegalModalProps)
                 <h3 className="text-sm font-semibold text-white">5. Children&apos;s Privacy</h3>
                 <p>
                   Because Wreck House collects no personal data from gameplay, it does not knowingly
-                  gather information from children. Optional payments via Razorpay should only be
+                  gather information from children. Optional tips on Buy Me a Coffee should only be
                   made by individuals legally allowed to authorize payments in their jurisdiction
                   (or with a parent or guardian&apos;s permission).
                 </p>
@@ -142,8 +157,8 @@ export function LegalModal({ activeTab, onTabChange, onClose }: LegalModalProps)
                 <h3 className="text-sm font-semibold text-white">6. Changes &amp; Contact</h3>
                 <p>
                   Updates to this policy will be posted in this repository and inside the app. For
-                  questions or tip-related privacy inquiries, please open an issue in the
-                  project&apos;s GitHub repository.
+                  questions, please open an issue in the project&apos;s GitHub repository. For
+                  payment or receipt questions, please contact Buy Me a Coffee support.
                 </p>
               </section>
             </>
@@ -179,18 +194,26 @@ export function LegalModal({ activeTab, onTabChange, onClose }: LegalModalProps)
 
               <section className="space-y-1.5">
                 <h3 className="text-sm font-semibold text-white">
-                  3. Voluntary Support / Buy Me a Coffee (Razorpay)
+                  3. Voluntary Support / Buy Me a Coffee
                 </h3>
                 <p>
-                  Wreck House is free to play. Optional <strong>Buy Me a Coffee</strong> tips are
-                  processed externally through <strong>Razorpay</strong> under{' '}
+                  Wreck House is free to play. Optional <strong>Buy Me a Coffee</strong> tips open{' '}
                   <a
-                    href="https://razorpay.com/terms/"
+                    href="https://buymeacoffee.com/sancodev"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="text-amber-400 underline underline-offset-2 hover:text-amber-300"
                   >
-                    Razorpay&apos;s Terms of Service
+                    buymeacoffee.com/sancodev
+                  </a>
+                  , where payments are processed externally via <strong>Stripe</strong> under{' '}
+                  <a
+                    href="https://www.buymeacoffee.com/terms"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-amber-400 underline underline-offset-2 hover:text-amber-300"
+                  >
+                    Buy Me a Coffee&apos;s Terms of Use
                   </a>
                   . Tips are voluntary contributions to support development and hosting, do not
                   unlock in-game items or subscriptions, and are not tax-deductible charitable
@@ -204,11 +227,10 @@ export function LegalModal({ activeTab, onTabChange, onClose }: LegalModalProps)
                 </h3>
                 <p>
                   Because optional tips are voluntary digital contributions, completed payments are
-                  generally non-refundable and cannot be canceled once processed. Failed payments
-                  that were debited are typically auto-reversed by your bank or Razorpay within
-                  5&ndash;7 business days. For accidental or duplicate charges, reach out within 7
-                  days with your Razorpay Payment ID for review and refund within 5&ndash;7 business
-                  days if approved.
+                  generally non-refundable once processed. Failed payments that were debited are
+                  typically auto-reversed by your bank or the payment processor within 5&ndash;7
+                  business days. For accidental or duplicate charges, reach out within 7 days with
+                  your payment receipt (or contact Buy Me a Coffee support) for review.
                 </p>
               </section>
 

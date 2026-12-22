@@ -2,7 +2,7 @@
 
 **Last updated:** December 22, 2026
 
-Wreck House is a client-side 3D physics browser game designed to run locally in your web browser without user accounts, advertising, or tracking services. Optional voluntary tips ("Buy Me a Coffee") are processed externally through **Razorpay**.
+Wreck House is a client-side 3D physics browser game designed to run locally in your web browser without user accounts, advertising, or tracking services. Optional voluntary tips are handled externally on **Buy Me a Coffee** (`https://buymeacoffee.com/sancodev`).
 
 ## 1. Gameplay Data We Collect
 
@@ -17,25 +17,25 @@ Wreck House saves only your game progress and preferences inside your own browse
 
 You can clear this data at any time using **Reset save** in the in-game Shop, **Defaults** in Settings, or by clearing site data in your browser settings.
 
-## 3. Voluntary Tips & Payments (Razorpay)
+## 3. Voluntary Tips & Payments (Buy Me a Coffee)
 
-If you voluntarily choose to support the developer through the **Buy Me a Coffee** button, the payment transaction is processed directly by **Razorpay Software Private Limited** (`https://razorpay.com`).
+If you voluntarily click the **Buy Me a Coffee** button, you are taken to the external page **`https://buymeacoffee.com/sancodev`**. Payments on Buy Me a Coffee are processed by **Buy Me a Coffee** and its payment processor (**Stripe**).
 
-- During checkout, Razorpay may collect information required to complete and secure the payment—such as your name, email address, phone number, billing details, UPI ID, or payment instrument metadata—as well as fraud-prevention and technical transaction logs.
-- Wreck House does **not** collect, process, store, or have access to your credit/debit card number, CVV, bank account credentials, or UPI PIN.
-- Any information submitted to Razorpay is governed by [Razorpay's Privacy Policy](https://razorpay.com/privacy/) and [Terms of Service](https://razorpay.com/terms/).
-- Razorpay may send you an automated payment receipt and retain transaction records as required by applicable financial, tax, and regulatory laws.
+- During checkout, Buy Me a Coffee and Stripe may collect details required to complete and secure the payment—such as your name, email address, optional message, billing details, and payment method metadata—as well as fraud-prevention and transaction logs.
+- Wreck House does **not** collect, process, store, or have access to your credit/debit card number, CVV, or bank account credentials.
+- Any information submitted there is governed by [Buy Me a Coffee's Privacy Policy](https://www.buymeacoffee.com/privacy-policy) and [Stripe's Privacy Policy](https://stripe.com/privacy).
+- Receipts and payment records are handled by Buy Me a Coffee and Stripe in accordance with applicable financial and tax laws.
 
 ## 4. Cookies & Third-Party Hosting
 
 Wreck House does not set advertising or analytics tracking cookies. Third-party services you interact with may set essential cookies or collect standard technical logs under their own policies:
 
 - **Hosting provider** (e.g., GitHub Pages): may log basic server access information (such as IP address and browser type) for security and delivery.
-- **Razorpay**: only when you open or complete the optional Buy Me a Coffee checkout.
+- **Buy Me a Coffee / Stripe**: only if you choose to visit the external Buy Me a Coffee link.
 
 ## 5. Children's Privacy
 
-Because Wreck House collects no personal information from gameplay, it does not knowingly gather data from children. Voluntary payments via Razorpay should only be made by individuals legally permitted to authorize payment transactions in their jurisdiction (or with a parent or guardian's permission).
+Because Wreck House collects no personal information from gameplay, it does not knowingly gather data from children. Voluntary tips on Buy Me a Coffee should only be made by individuals legally permitted to authorize payment transactions in their jurisdiction (or with a parent or guardian's permission).
 
 ## 6. Changes to This Policy
 
@@ -43,4 +43,4 @@ Any updates to this Privacy Policy will be posted in this file and reflected ins
 
 ## 7. Contact
 
-For questions, payment-related inquiries regarding a voluntary tip, or privacy concerns, please open an issue in the project's GitHub repository. (If required for payment gateway verification, add your preferred public support email address here.)
+For questions or privacy concerns, please open an issue in the project's GitHub repository. For payment or receipt issues on a tip, please also check Buy Me a Coffee support.

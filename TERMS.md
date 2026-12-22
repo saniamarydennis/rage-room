@@ -12,19 +12,19 @@ Wreck House is a fictional 3D physics sandbox featuring virtual props and test d
 
 In-game scores, currency (money), unlockable weapons, and rooms have no real-world monetary value and cannot be exchanged, sold, or transferred. Progress is stored locally in your browser; clearing browser storage or resetting your save will permanently remove it.
 
-## 3. Voluntary Support / Buy Me a Coffee (Razorpay)
+## 3. Voluntary Support / Buy Me a Coffee
 
-Wreck House is free to play. If you choose to support development through the optional **Buy Me a Coffee** button, your contribution is processed externally via **Razorpay** (`https://razorpay.com`).
+Wreck House is free to play. If you choose to support development through the optional **Buy Me a Coffee** button (`https://buymeacoffee.com/sancodev`), you are redirected to Buy Me a Coffee, where payments are processed externally via **Stripe**.
 
 - Contributions are **entirely voluntary tips/donations** to support ongoing development and hosting costs.
 - Tips do **not** unlock in-game items, advantages, paid subscriptions, or ownership/equity rights, and are not tax-deductible charitable donations.
-- All prices and payment options displayed at checkout are governed by Razorpay's checkout interface and [Razorpay's Terms of Service](https://razorpay.com/terms/).
+- All prices, fees, and checkout terms are governed by [Buy Me a Coffee's Terms of Use](https://www.buymeacoffee.com/terms) and Stripe's applicable terms.
 
 ## 4. Refund & Cancellation Policy
 
-- Because **Buy Me a Coffee** contributions are voluntary digital tips with no physical goods or paid service obligations, completed tips are generally **non-refundable** and cannot be canceled once processed.
-- If a transaction fails after money is debited from your account, banks and Razorpay normally auto-reverse the amount within **5–7 business days**.
-- If you believe you were charged accidentally or billed twice (duplicate transaction), please contact us within **7 days** of the transaction with your Razorpay Payment ID so the charge can be reviewed and, where valid, refunded back to the original payment method within **5–7 business days** after approval.
+- Because **Buy Me a Coffee** contributions are voluntary digital tips with no physical goods or paid service obligations, completed tips are generally **non-refundable** once processed.
+- If a transaction fails after money is debited from your account, banks and the payment processor typically auto-reverse the amount within **5–7 business days**.
+- If you believe you were charged accidentally or billed twice (duplicate transaction), please contact us within **7 days** with your payment receipt/transaction reference (or reach out to Buy Me a Coffee support) so it can be reviewed and, where valid, refunded to the original payment method.
 
 ## 5. Provided "As Is"
 
@@ -40,4 +40,4 @@ These terms may be updated as the project evolves. Continued use of the app afte
 
 ## 8. Contact
 
-For questions regarding these terms or an accidental duplicate tip, please open an issue in the project's GitHub repository. (If required for payment gateway verification, add your preferred public support email address here.)
+For questions regarding these terms or an accidental duplicate tip, please open an issue in the project's GitHub repository.
