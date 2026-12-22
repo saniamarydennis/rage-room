@@ -1,12 +1,12 @@
 # Privacy Policy — Wreck House
 
-**Last updated:** December 21, 2026
+**Last updated:** December 22, 2026
 
-Wreck House is a client-side 3D physics browser game designed to run locally in your web browser without user accounts, advertising, or tracking services.
+Wreck House is a client-side 3D physics browser game designed to run locally in your web browser without user accounts, advertising, or tracking services. Optional voluntary tips ("Buy Me a Coffee") are processed externally through **Razorpay**.
 
-## 1. Data We Collect
+## 1. Gameplay Data We Collect
 
-We do **not** collect, transmit, sell, or store any personal information such as your name, email address, IP address, location, or gameplay telemetry on external servers.
+Wreck House itself does **not** collect, transmit, sell, or store any personal information such as your name, email address, IP address, location, or gameplay telemetry on our own servers.
 
 ## 2. Local Browser Storage
 
@@ -17,18 +17,30 @@ Wreck House saves only your game progress and preferences inside your own browse
 
 You can clear this data at any time using **Reset save** in the in-game Shop, **Defaults** in Settings, or by clearing site data in your browser settings.
 
-## 3. Cookies & Third-Party Services
+## 3. Voluntary Tips & Payments (Razorpay)
 
-This application does not set tracking cookies and does not embed analytics, advertising networks, or social media trackers. If you access the app through a third-party host (such as GitHub Pages), that hosting provider may collect standard server access logs in accordance with its own privacy policy.
+If you voluntarily choose to support the developer through the **Buy Me a Coffee** button, the payment transaction is processed directly by **Razorpay Software Private Limited** (`https://razorpay.com`).
 
-## 4. Children's Privacy
+- During checkout, Razorpay may collect information required to complete and secure the payment—such as your name, email address, phone number, billing details, UPI ID, or payment instrument metadata—as well as fraud-prevention and technical transaction logs.
+- Wreck House does **not** collect, process, store, or have access to your credit/debit card number, CVV, bank account credentials, or UPI PIN.
+- Any information submitted to Razorpay is governed by [Razorpay's Privacy Policy](https://razorpay.com/privacy/) and [Terms of Service](https://razorpay.com/terms/).
+- Razorpay may send you an automated payment receipt and retain transaction records as required by applicable financial, tax, and regulatory laws.
 
-Because Wreck House collects no personal information, it does not knowingly gather data from children or any other users.
+## 4. Cookies & Third-Party Hosting
 
-## 5. Changes to This Policy
+Wreck House does not set advertising or analytics tracking cookies. Third-party services you interact with may set essential cookies or collect standard technical logs under their own policies:
+
+- **Hosting provider** (e.g., GitHub Pages): may log basic server access information (such as IP address and browser type) for security and delivery.
+- **Razorpay**: only when you open or complete the optional Buy Me a Coffee checkout.
+
+## 5. Children's Privacy
+
+Because Wreck House collects no personal information from gameplay, it does not knowingly gather data from children. Voluntary payments via Razorpay should only be made by individuals legally permitted to authorize payment transactions in their jurisdiction (or with a parent or guardian's permission).
+
+## 6. Changes to This Policy
 
 Any updates to this Privacy Policy will be posted in this file and reflected inside the app's Privacy Policy view.
 
-## 6. Contact
+## 7. Contact
 
-For questions or privacy concerns, please open an issue in the project's GitHub repository.
+For questions, payment-related inquiries regarding a voluntary tip, or privacy concerns, please open an issue in the project's GitHub repository. (If required for payment gateway verification, add your preferred public support email address here.)

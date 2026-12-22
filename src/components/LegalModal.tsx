@@ -8,7 +8,7 @@ interface LegalModalProps {
   onClose: () => void;
 }
 
-const LAST_UPDATED = 'December 21, 2026';
+const LAST_UPDATED = 'December 22, 2026';
 
 export function LegalModal({ activeTab, onTabChange, onClose }: LegalModalProps) {
   return (
@@ -67,14 +67,16 @@ export function LegalModal({ activeTab, onTabChange, onClose }: LegalModalProps)
               <p>
                 <strong>Wreck House</strong> is a client-side 3D browser game designed to run
                 locally in your web browser without user accounts, ads, or tracking services.
+                Optional voluntary tips (&ldquo;Buy Me a Coffee&rdquo;) are processed externally
+                through <strong>Razorpay</strong>.
               </p>
 
               <section className="space-y-1.5">
-                <h3 className="text-sm font-semibold text-white">1. Data We Collect</h3>
+                <h3 className="text-sm font-semibold text-white">1. Gameplay Data We Collect</h3>
                 <p>
-                  We do not collect, transmit, sell, or store any personal information such as your
-                  name, email address, IP address, location, or gameplay telemetry on external
-                  servers.
+                  Wreck House itself does not collect, transmit, sell, or store any personal
+                  information such as your name, email address, IP address, location, or gameplay
+                  telemetry on external servers.
                 </p>
               </section>
 
@@ -92,27 +94,56 @@ export function LegalModal({ activeTab, onTabChange, onClose }: LegalModalProps)
               </section>
 
               <section className="space-y-1.5">
-                <h3 className="text-sm font-semibold text-white">3. Cookies &amp; Third Parties</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  3. Voluntary Tips &amp; Payments (Razorpay)
+                </h3>
                 <p>
-                  This app does not set tracking cookies or embed analytics, advertising networks,
-                  or social media trackers. If hosted on a platform such as GitHub Pages, that host
-                  may process standard technical access logs under its own privacy policy.
+                  If you choose to support the developer via the optional{' '}
+                  <strong>Buy Me a Coffee</strong> button, checkout is handled directly by{' '}
+                  <strong>Razorpay Software Private Limited</strong>. During payment, Razorpay may
+                  collect details such as your name, email address, phone number, billing details,
+                  UPI ID, or payment instrument metadata under{' '}
+                  <a
+                    href="https://razorpay.com/privacy/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-amber-400 underline underline-offset-2 hover:text-amber-300"
+                  >
+                    Razorpay&apos;s Privacy Policy
+                  </a>
+                  . Wreck House never receives, stores, or accesses your card number, CVV, bank
+                  credentials, or UPI PIN.
                 </p>
               </section>
 
               <section className="space-y-1.5">
-                <h3 className="text-sm font-semibold text-white">4. Children&apos;s Privacy</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  4. Cookies &amp; Third-Party Hosting
+                </h3>
                 <p>
-                  Because Wreck House collects no personal data, it does not knowingly gather
-                  information from children or any other users.
+                  This app does not set advertising or analytics tracking cookies. Third-party hosts
+                  (such as GitHub Pages) may process standard technical access logs under their own
+                  privacy policies. Razorpay may set essential security cookies only when you open
+                  or complete an optional tip checkout.
                 </p>
               </section>
 
               <section className="space-y-1.5">
-                <h3 className="text-sm font-semibold text-white">5. Changes &amp; Contact</h3>
+                <h3 className="text-sm font-semibold text-white">5. Children&apos;s Privacy</h3>
+                <p>
+                  Because Wreck House collects no personal data from gameplay, it does not knowingly
+                  gather information from children. Optional payments via Razorpay should only be
+                  made by individuals legally allowed to authorize payments in their jurisdiction
+                  (or with a parent or guardian&apos;s permission).
+                </p>
+              </section>
+
+              <section className="space-y-1.5">
+                <h3 className="text-sm font-semibold text-white">6. Changes &amp; Contact</h3>
                 <p>
                   Updates to this policy will be posted in this repository and inside the app. For
-                  questions, please open an issue in the project&apos;s GitHub repository.
+                  questions or tip-related privacy inquiries, please open an issue in the
+                  project&apos;s GitHub repository.
                 </p>
               </section>
             </>
@@ -123,7 +154,7 @@ export function LegalModal({ activeTab, onTabChange, onClose }: LegalModalProps)
               </h2>
               <p>
                 By accessing or playing <strong>Wreck House</strong>, you agree to the following
-                simple terms for this browser-based entertainment project.
+                terms for this browser-based entertainment project.
               </p>
 
               <section className="space-y-1.5">
@@ -136,7 +167,9 @@ export function LegalModal({ activeTab, onTabChange, onClose }: LegalModalProps)
               </section>
 
               <section className="space-y-1.5">
-                <h3 className="text-sm font-semibold text-white">2. No Real-Money Value</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  2. No Real-Money Value for In-Game Items
+                </h3>
                 <p>
                   In-game scores, money, weapons, and rooms have no real-world monetary value and
                   are stored locally in your browser. Clearing browser data or resetting your save
@@ -145,17 +178,52 @@ export function LegalModal({ activeTab, onTabChange, onClose }: LegalModalProps)
               </section>
 
               <section className="space-y-1.5">
-                <h3 className="text-sm font-semibold text-white">3. Provided &ldquo;As Is&rdquo;</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  3. Voluntary Support / Buy Me a Coffee (Razorpay)
+                </h3>
                 <p>
-                  The software is provided &ldquo;as is&rdquo;, without warranty of any kind,
-                  express or implied, including performance on specific browsers or hardware. To the
-                  maximum extent permitted by law, the author is not liable for any damages arising
-                  from use of the app.
+                  Wreck House is free to play. Optional <strong>Buy Me a Coffee</strong> tips are
+                  processed externally through <strong>Razorpay</strong> under{' '}
+                  <a
+                    href="https://razorpay.com/terms/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-amber-400 underline underline-offset-2 hover:text-amber-300"
+                  >
+                    Razorpay&apos;s Terms of Service
+                  </a>
+                  . Tips are voluntary contributions to support development and hosting, do not
+                  unlock in-game items or subscriptions, and are not tax-deductible charitable
+                  donations.
                 </p>
               </section>
 
               <section className="space-y-1.5">
-                <h3 className="text-sm font-semibold text-white">4. Source Code &amp; Assets</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  4. Refund &amp; Cancellation Policy
+                </h3>
+                <p>
+                  Because optional tips are voluntary digital contributions, completed payments are
+                  generally non-refundable and cannot be canceled once processed. Failed payments
+                  that were debited are typically auto-reversed by your bank or Razorpay within
+                  5&ndash;7 business days. For accidental or duplicate charges, reach out within 7
+                  days with your Razorpay Payment ID for review and refund within 5&ndash;7 business
+                  days if approved.
+                </p>
+              </section>
+
+              <section className="space-y-1.5">
+                <h3 className="text-sm font-semibold text-white">5. Provided &ldquo;As Is&rdquo;</h3>
+                <p>
+                  The software is provided &ldquo;as is&rdquo;, without warranty of any kind,
+                  express or implied, including performance on specific browsers or hardware. To the
+                  maximum extent permitted by law, the author is not liable for any damages arising
+                  from use of the app or third-party payment services.
+                </p>
+              </section>
+
+              <section className="space-y-1.5">
+                <h3 className="text-sm font-semibold text-white">6. Source Code &amp; Assets</h3>
                 <p>
                   All 3D models, textures, and sound effects are generated procedurally in code.
                   If you fork or redistribute this repository on GitHub, retain the project&apos;s
@@ -165,10 +233,11 @@ export function LegalModal({ activeTab, onTabChange, onClose }: LegalModalProps)
               </section>
 
               <section className="space-y-1.5">
-                <h3 className="text-sm font-semibold text-white">5. Changes to These Terms</h3>
+                <h3 className="text-sm font-semibold text-white">7. Changes &amp; Contact</h3>
                 <p>
                   These terms may be updated as features are added. Continued use of the app after
-                  updates constitutes acceptance of the revised terms.
+                  updates constitutes acceptance of the revised terms. For questions or duplicate
+                  charge reviews, please open an issue in the project&apos;s GitHub repository.
                 </p>
               </section>
             </>
